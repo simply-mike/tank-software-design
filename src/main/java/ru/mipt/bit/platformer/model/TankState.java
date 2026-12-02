@@ -1,9 +1,9 @@
 package ru.mipt.bit.platformer.model;
 
 /** Domain state that controls movement speed and shooting */
-interface TankState {
+public interface TankState {
 
-    // shortcut: no shot timing or effect priority, revisit shoot and forHealth when adding boosters
+    /** A constant, positive, finite multiplier relative to normal movement speed. */
     double movementSpeedFactor();
 
     default void shoot(Runnable fire) {

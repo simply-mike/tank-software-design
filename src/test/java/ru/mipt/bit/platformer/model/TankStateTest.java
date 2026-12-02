@@ -18,6 +18,26 @@ import static org.junit.Assert.*;
 public class TankStateTest {
 
     @Test
+    public void appliedStateChangesAnOngoingMoveUntilTheNextHit() {
+        Level level = level();
+        Tank tank = spawn(level, 0, 100);
+        tank.move(Direction.RIGHT);
+        level.update(0.25d);
+
+        tank.applyState(() -> 2d);
+        assertEquals(0.375d, tank.timeToNextTransition(), 0d);
+        level.update(0.125d);
+        assertEquals(0.5f, tank.getMovementProgress(), 0f);
+
+        assertThrows(IllegalArgumentException.class, () -> tank.applyState(() -> Double.NaN));
+        assertEquals(0.25d, tank.timeToNextTransition(), 0d);
+        tank.takeDamage(86);
+        assertEquals(1.5d, tank.timeToNextTransition(), 0d);
+        tank.shoot();
+        assertEquals(List.of(tank), level.getObjects());
+    }
+
+    @Test
     public void healthBoundariesControlMovementAndShootingAgainstOwnInitialHealth() {
         int[][] cases = {{100, 100, 1}, {100, 71, 1}, {100, 70, 2},
                 {100, 15, 2}, {100, 14, 3}, {100, 0, 3},

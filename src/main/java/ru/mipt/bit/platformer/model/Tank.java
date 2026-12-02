@@ -102,6 +102,17 @@ public final class Tank implements Obstacle {
         }
     }
 
+    /** Applies a state immediately. The next damage event selects the health-based state again. */
+    public void applyState(TankState nextState) {
+        double speed = Objects.requireNonNull(nextState).movementSpeedFactor();
+        if (speed <= 0d || !Double.isFinite(speed)) {
+            throw new IllegalArgumentException("State movement speed must be positive and finite");
+        }
+        if (!isDestroyed()) {
+            state = nextState;
+        }
+    }
+
     public void takeDamage(int damage) {
         if (damage <= 0) {
             throw new IllegalArgumentException("Damage must be positive");
