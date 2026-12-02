@@ -1,6 +1,9 @@
 package ru.mipt.bit.platformer.model;
 
-/** Output port for notifications when objects enter or leave the level */
+/**
+ * Output port. Level reports existing objects on subscription, then additions and removals.
+ * LevelGraphics uses these events to update its views.
+ */
 public interface LevelListener {
 
     void objectAdded(LevelObject object);

@@ -4,7 +4,7 @@ import ru.mipt.bit.platformer.model.Level;
 
 import java.io.IOException;
 
-/** Output port for loading a level */
+/** Output port for GameDesktopLauncher. FileLevelSource reads a level and RandomLevelSource generates one. */
 public interface LevelSource {
     Level load() throws IOException;
 }
