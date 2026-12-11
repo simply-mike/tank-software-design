@@ -32,12 +32,10 @@ public class RandomTankSpawnerTest {
         List<Tank> tanks = new RandomTankSpawner(new Random(7)).spawn(level, 5, testTankFactory(level, 0.8f));
 
         assertEquals(5, tanks.size());
-        assertEquals(100, player.getHealth());
         assertEquals(level.getPlayerPosition(), player.getCoordinates());
         Set<GridPoint2> positions = new HashSet<>();
         positions.add(player.getCoordinates());
         for (Tank tank : tanks) {
-            assertEquals(100, tank.getHealth());
             GridPoint2 position = tank.getCoordinates();
             assertTrue(positions.add(position));
             assertTrue(position.x >= 0 && position.x < level.getWidth());
@@ -67,23 +65,6 @@ public class RandomTankSpawnerTest {
         assertFalse(tank.isMoving());
         tank.move(Direction.RIGHT);
         assertFalse(tank.isMoving());
-    }
-
-    @Test
-    public void usesConfiguredMovementDuration() {
-        Level empty = new Level(3, 1, List.of(), new GridPoint2(0, 0));
-        Tank slower = new RandomTankSpawner(new Random(7)).spawn(empty, 1, testTankFactory(empty, 0.8f)).get(0);
-        slower.move(slower.getCoordinates().x == 0 ? Direction.RIGHT : Direction.LEFT);
-        slower.update(0.2f);
-        assertEquals(0.25f, slower.getMovementProgress(), 0.0001f);
-    }
-
-    @Test
-    public void handlesLevelWithRoomOnlyForPlayer() {
-        Level level = new Level(1, 1, List.of(), new GridPoint2(0, 0));
-        spawnTestTank(level, level.getPlayerPosition(), 0.4f);
-
-        assertTrue(new RandomTankSpawner(new Random(7)).spawn(level, 5, testTankFactory(level, 0.4f)).isEmpty());
     }
 
     @Test

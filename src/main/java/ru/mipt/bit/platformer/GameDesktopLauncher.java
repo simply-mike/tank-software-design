@@ -14,6 +14,7 @@ import java.nio.file.Path;
 import java.util.Properties;
 import java.util.Random;
 
+/** Desktop composition root. Reads game.properties and starts TankGame with those settings. */
 public final class GameDesktopLauncher {
 
     private static final int RANDOM_LEVEL_WIDTH = 10;

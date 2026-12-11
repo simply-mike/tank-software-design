@@ -7,6 +7,7 @@ import java.util.List;
 import java.util.function.Consumer;
 import java.util.function.IntPredicate;
 
+/** Keyboard adapter. TankGame supplies the key check and the command queue. */
 public final class ButtonPressHandler {
 
     private final IntPredicate isPressed;
